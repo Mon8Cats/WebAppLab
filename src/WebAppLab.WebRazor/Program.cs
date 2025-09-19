@@ -1,3 +1,9 @@
+using Serilog;
+using WebAppLab.Application.DependencyInjection;
+using WebAppLab.Infrastructure.DependencyInjection;
+using WebAppLab.WebRazor.DependencyInjection;
+
+
 namespace WebAppLab.WebRazor
 {
     public class Program
@@ -7,7 +13,15 @@ namespace WebAppLab.WebRazor
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddRazorPages();
+            //builder.Services.AddRazorPages();
+
+            builder.Host.UseSerilog((context, configuration) =>
+            configuration.ReadFrom.Configuration(context.Configuration));
+
+            builder.Services.RegisterApplicationServices(builder.Configuration);
+            builder.Services.RegisterInfrastructureServices(builder.Configuration);
+            builder.Services.RegisterWebRazorServices(builder.Configuration);
+
 
             var app = builder.Build();
 
@@ -23,6 +37,7 @@ namespace WebAppLab.WebRazor
             app.UseStaticFiles();
 
             app.UseRouting();
+            app.UseSerilogRequestLogging();
 
             app.UseAuthorization();
 
