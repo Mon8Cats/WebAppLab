@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using WebAppLab.Application.Common.Interfaces;
+using WebAppLab.Infrastructure.Data;
 using WebAppLab.Infrastructure.Data.Repositories;
 
 namespace WebAppLab.Infrastructure.DependencyInjection;
@@ -21,6 +22,9 @@ public static class InfrastructureServiceRegistration
 
         services.AddScoped<IUserFeedbackRepository, UserFeedbackRepository>();
         */
+        services.AddDbContext<SqliteDbContext>(options =>
+            options.UseSqlite(configuration.GetConnectionString("SqliteConnection")
+            , sqliteOptions => sqliteOptions.CommandTimeout(300)));
 
         services.AddScoped<IEmployeeRepository, MockEmployeeRepository>();
 

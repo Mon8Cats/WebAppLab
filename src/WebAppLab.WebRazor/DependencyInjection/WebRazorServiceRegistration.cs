@@ -1,4 +1,5 @@
 ﻿
+using WebAppLab.WebRazor.Helpers;
 using WebAppLab.WebRazor.Services;
 
 namespace WebAppLab.WebRazor.DependencyInjection;
@@ -30,6 +31,8 @@ public static class WebRazorServiceRegistration
             options.LowercaseUrls = true;
             options.LowercaseQueryStrings = true;
             options.AppendTrailingSlash = true;
+            // custom route constraints
+            //options.ConstraintMap.Add("even", typeof(EvenRouteConstraint));
         });
 
         return services;

@@ -1,0 +1,34 @@
+[
+  {
+    "Id": 1,
+    "Name": "Mary",
+    "PhotoPath": "mary.png",
+    "Department": 1,
+    "Position": "Manager",
+    "Email": "mary@test.com"
+  },
+  {
+    "Id": 2,
+    "Name": "John",
+    "PhotoPath": "john.png",
+    "Department": 2,
+    "Position": "Project Manager",
+    "Email": "john@test.com"
+  },
+  {
+    "Id": 3,
+    "Name": "Sara",
+    "PhotoPath": "sara.png",
+    "Department": 2,
+    "Position": "QA Engineer",
+    "Email": "sara@test.com"
+  },
+  {
+    "Id": 4,
+    "Name": "Dave",
+    "PhotoPath": null,
+    "Department": 3,
+    "Position": "Accountant",
+    "Email": "DAVE@TEST.COM"
+  }
+]

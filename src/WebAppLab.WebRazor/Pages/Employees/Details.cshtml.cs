@@ -16,9 +16,26 @@ namespace WebAppLab.WebRazor.Pages.Employees
 
         public Employee? Employee { get; private set; }
 
-        public void OnGet(int id)
+        public IActionResult OnGet(int id)
         {
             Employee = _repository.GetEmployee(id);
+
+            if (Employee == null)
+            {
+                return RedirectToPage("/NotFound");
+            }
+
+            return Page();
         }
+
+        /*
+        [BindProperty(SupportsGet = true)]
+        public int Id { get; set; }
+
+        public void OnGet()
+        {
+            Employee = _repository.GetEmployee(Id);
+        }
+        */
     }
 }
